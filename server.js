@@ -100,6 +100,9 @@ function send(res, code, text) {
 http
   .createServer(async (req, res) => {
     const u = new URL(req.url, 'http://x')
+    // the page may be served from Firebase Hosting (reelshit.web.app), a different origin
+    res.setHeader('access-control-allow-origin', '*')
+    res.setHeader('access-control-expose-headers', 'content-disposition')
     if (u.pathname === '/api/cut') return cut(res, u.searchParams)
     if (u.pathname === '/health') return send(res, 200, 'ok')
     const path = u.pathname === '/' ? 'index.html' : u.pathname.slice(1)

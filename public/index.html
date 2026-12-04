@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>reelshit · cut a youtube clip</title>
+<!-- where the cutting server lives; empty = same origin -->
+<meta name="api" content="https://reelshit.onrender.com">
 <meta name="description" content="Paste a YouTube link, pick start and end, download the clip.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%23111'/><path d='M6 4.5v7l5.5-3.5z' fill='%23fff'/></svg>">
 <style>
@@ -188,7 +190,8 @@ $('go').addEventListener('click', async () => {
   $('go').disabled = true; say('cutting… this takes a few seconds')
   try {
     const q = new URLSearchParams({ url: link, start: a.toFixed(1), end: b.toFixed(1), format })
-    const res = await fetch('/api/cut?' + q)
+    const api = location.hostname === 'localhost' ? '' : document.querySelector('meta[name=api]').content
+    const res = await fetch(api + '/api/cut?' + q)
     if (!res.ok) throw new Error(await res.text())
     const blob = await res.blob()
     const name = (res.headers.get('content-disposition') || '').match(/filename="(.+)"/)?.[1] || 'clip'
