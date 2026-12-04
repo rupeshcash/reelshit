@@ -1,0 +1,8 @@
+{
+  "name": "reelshit",
+  "private": true,
+  "type": "module",
+  "description": "Paste a YouTube link, pick start and end, download the clip.",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}
