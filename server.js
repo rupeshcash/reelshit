@@ -62,11 +62,26 @@ async function cut(res, q) {
   try {
     const to = kind === 'frame' ? start + 1 : end
     const fmt = kind === 'audio' ? 'ba/b' : 'bv*[height<=1080][ext=mp4]+ba[ext=m4a]/bv*[height<=1080]+ba/b'
-    await run('yt-dlp', [
-      '--no-playlist', '--no-warnings', '-f', fmt, '--merge-output-format', 'mp4',
-      '--download-sections', `*${ts(start)}-${ts(to)}`, '--force-keyframes-at-cuts',
-      '-o', join(dir, 'src.%(ext)s'), `https://www.youtube.com/watch?v=${id}`,
-    ])
+    // cloud IPs get YouTube's bot check on the default client; try the others in turn
+    const clients = (process.env.YT_CLIENTS || 'tv,mweb,web_safari,android_vr,default').split(',')
+    let lastErr
+    for (const client of clients) {
+      try {
+        await run('yt-dlp', [
+          '--no-playlist', '--no-warnings', '-f', fmt, '--merge-output-format', 'mp4',
+          '--extractor-args', `youtube:player_client=${client}`,
+          ...(process.env.YT_COOKIES_FILE ? ['--cookies', process.env.YT_COOKIES_FILE] : []),
+          '--download-sections', `*${ts(start)}-${ts(to)}`, '--force-keyframes-at-cuts',
+          '-o', join(dir, 'src.%(ext)s'), `https://www.youtube.com/watch?v=${id}`,
+        ])
+        lastErr = null
+        break
+      } catch (e) {
+        console.error(id, client, e.message)
+        lastErr = e
+      }
+    }
+    if (lastErr) throw lastErr
     const src = join(dir, (await readdir(dir)).find((f) => f.startsWith('src.')))
     const out = join(dir, `clip.${FORMATS[kind].ext}`)
     if (kind === 'video') await run('ffmpeg', ['-y', '-i', src, '-c', 'copy', '-movflags', '+faststart', out])
