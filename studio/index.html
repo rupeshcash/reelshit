@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reelshit / Director Studio</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <script src="/studio.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>
+        <svg width="32" height="32" viewBox="0 0 32 32">
+          <rect width="32" height="32" rx="8" fill="#ff7054" />
+          <path d="M7 8h18l-4 7H7zm0 10h14l4 7H7z" fill="#17171a" />
+          <path d="M13 8l-4 7m11-7-4 7" stroke="#ff7054" stroke-width="2.5" /></svg
+        >reelshit<span>/</span>
+      </h1>
+      <select id="projects" aria-label="Project"></select>
+      <button id="newProject" title="New project" aria-label="New project">＋</button>
+      <span class="spacer"></span>
+      <a href="/guide" target="_blank" rel="noopener">Field guide ↗</a>
+      <button id="undo" title="Undo">↶ Undo</button
+      ><button id="redo" title="Redo" aria-label="Redo">↷</button>
+      <button id="export" class="primary">Export MP4 ↑</button>
+    </header>
+    <main>
+      <aside class="bin">
+        <div class="row">
+          <h2>Media</h2>
+          <small id="count"></small>
+        </div>
+        <input id="files" type="file" multiple accept="video/*,audio/*,.mkv,.mov,.m4a" hidden />
+        <button id="import" class="wide">＋ Import files</button>
+        <button id="youtube" class="wide">YouTube clip ↗</button>
+        <div id="assets"></div>
+        <div class="binFoot">
+          <p>Drop footage or audio anywhere. Originals stay in this project.</p>
+          <a href="http://127.0.0.1:8080/" target="_blank" rel="noopener">Open clipper ↗</a>
+        </div>
+      </aside>
+      <section class="desk">
+        <div class="row bar">
+          <span class="tag" id="mode">Monitor</span><span class="spacer"></span>
+          <button id="compare" hidden>Show before</button>
+          <select id="size" aria-label="Frame size">
+            <option value="1920x1080">16:9 · HD</option>
+            <option value="1080x1920">9:16 · HD</option>
+            <option value="1080x1080">1:1 · HD</option>
+            <option value="3840x2160">16:9 · 4K</option>
+            <option value="2160x3840">9:16 · 4K</option>
+          </select>
+          <select id="fps" aria-label="Frame rate">
+            <option>24</option>
+            <option>25</option>
+            <option>30</option>
+            <option>60</option></select
+          ><small>fps</small>
+        </div>
+        <div id="stage">
+          <div id="gate" hidden title="Click to point out a detail for Codex">
+            <video playsinline id="monitor" preload="auto"></video><i id="pin" hidden></i>
+          </div>
+          <div id="empty">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="sky" x2="0" y2="1">
+                  <stop stop-color="#183a43" />
+                  <stop offset=".45" stop-color="#d8866a" />
+                  <stop offset=".7" stop-color="#f0bd89" />
+                </linearGradient>
+                <linearGradient id="shade" x2="0" y2="1">
+                  <stop stop-color="#10141a" stop-opacity=".08" />
+                  <stop offset="1" stop-color="#090d11" stop-opacity=".83" />
+                </linearGradient>
+                <filter id="grain">
+                  <feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" stitchTiles="stitch" />
+                </filter>
+              </defs>
+              <path fill="url(#sky)" d="M0 0H640V360H0Z" />
+              <circle fill="#ffe1a9" cx="437" cy="135" r="51" />
+              <path
+                fill="#654e51"
+                d="M0 150l88-27 75 20 67-11 32 10 14-3 51 20 55-11 26 6 54-17 50 2 45-26 83 28v220H0z"
+              />
+              <path
+                fill="#34434b"
+                d="M0 119l38-4 29 13 22-1 31 15 20-2 72 24 40 6 64 29 85-21 91-13 37-20 48 1 63-16v230H0z"
+              />
+              <path
+                fill="#14292e"
+                d="M0 98l73 39 21 18 39 11 87 40 91 14 98-23 75-5 29-9 61-35 66-21v233H0z"
+              />
+              <path fill="#0e181d" d="M0 175l98 21 64 25 172 23 75-9 75-20 65-10 91-44v199H0z" />
+              <path fill="url(#shade)" d="M0 0H640V360H0Z" />
+              <path filter="url(#grain)" opacity=".11" d="M0 0H640V360H0Z" />
+              <path
+                fill="none"
+                stroke="#fff"
+                opacity=".5"
+                d="M24 50v-26h26m540 0h26v26M24 310v26h26m540 0h26v-26"
+              />
+            </svg>
+            <div>
+              <h3>Start with a shot.</h3>
+              <button id="start" class="primary">Choose footage</button>
+            </div>
+          </div>
+        </div>
+        <div class="row transport">
+          <button id="prev" title="Previous frame (←)" aria-label="Previous frame">Ⅰ‹</button>
+          <button id="play" aria-label="Play or pause" title="Play or pause (Space)">▶</button>
+          <button id="next" aria-label="Next frame" title="Next frame (→)">›Ⅰ</button>
+          <output id="clock"></output><small id="total"></small><span class="spacer"></span>
+          <button id="still" title="Save a reference JPEG from the source">Frame ↓</button
+          ><button id="split">Split</button>
+        </div>
+        <div class="tracks">
+          <div id="ruler"></div>
+          <div id="marked"></div>
+          <input id="scrub" aria-label="Timeline" type="range" value="0" min="0" max="1" step=".001" />
+          <div id="visual"></div>
+          <div id="sound"></div>
+          <div id="needle"></div>
+        </div>
+        <div class="row range">
+          <button id="markIn" title="Mark start here">In</button
+          ><input type="number" id="in" step=".01" min="0" value="0" aria-label="Range start in seconds" />
+          <button id="markOut" title="Mark end here">Out</button
+          ><input type="number" id="out" step=".01" min="0" value="0" aria-label="Range end in seconds" />
+          <small>sec</small><span class="spacer"></span><button id="proof">Render range</button>
+        </div>
+      </section>
+      <aside class="controls">
+        <div class="row">
+          <h2>Direction</h2>
+          <span class="spacer"></span><span class="tag" id="target"></span>
+        </div>
+        <textarea
+          id="prompt"
+          maxlength="4000"
+          rows="4"
+          aria-label="Direction for Codex"
+          placeholder="Cut the first second. Push in 15% here, keep her on the left and warm up the shadows."
+        ></textarea>
+        <button id="unpin" hidden></button>
+        <small id="hint">Click the picture to mark a detail. Use In and Out to set a range.</small>
+        <label class="check"><input type="checkbox" id="frames" /> Include up to 6 reference frames</label>
+        <button id="ask" class="wide primary">Ask Codex ↗</button>
+        <p id="privacy">
+          Sends your direction, timeline and media metadata to Codex. Review before applying.
+        </p>
+        <div id="review" hidden>
+          <p id="note"></p>
+          <div class="row">
+            <button id="accept" class="primary">Keep edit</button><button id="discard">Discard</button>
+          </div>
+        </div>
+        <hr />
+        <div id="inspector"></div>
+      </aside>
+    </main>
+    <footer>
+      <div id="status" role="status">Ready</div>
+      <span class="spacer"></span><span class="tag">Local studio</span>
+    </footer>
+    <dialog id="modal">
+      <div class="row">
+        <h2 id="title"></h2>
+        <span class="spacer"></span><button id="close" aria-label="Close">✕</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>

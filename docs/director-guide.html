@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Direct the cut • Reelshit field guide, December 2026</title>
+<style>
+:root{--paper:#f7f5ef;--ink:#192325;--muted:#515c5b;--line:#c8cac1;--red:#b8341e;--bright:#ff6844;--mint:#aed6c7;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 system-ui,-apple-system,sans-serif}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover,button:hover{color:var(--red)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;text-align:left;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #147a86;outline-offset:3px}
+small,.small{font-size:.875rem;color:var(--muted)}
+.mono,.tag,th,label,.overline,.count{font:600 12px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.tag,.overline{color:var(--red)}
+header,main,footer{width:min(1180px,90%);margin:auto}
+header,footer,.row,nav,.brand,.filters{display:flex;align-items:center;gap:1.25rem;justify-content:space-between;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--ink)}
+.brand{gap:9px;justify-content:flex-start;text-decoration:none;font-size:1.45rem;font-weight:850;letter-spacing:-.055em}
+.mark{display:inline-block;width:30px;height:21px;transform:skewX(-18deg);background:repeating-linear-gradient(90deg,var(--red) 0 7px,transparent 7px 11px)}
+nav{font-size:.9rem;gap:1.5rem;font-weight:600}
+nav a{text-decoration:none}
+section{padding:58px 0;border-bottom:1px solid var(--line)}
+.hero,.split,.recipe,.grid{display:grid;gap:5%;grid-template-columns:1fr 1.15fr;align-items:center}
+.hero{padding-block:clamp(48px,6vw,90px);border-color:var(--ink)}
+.hero p,.intro{font-size:clamp(1.04rem,1.55vw,1.2rem);max-width:65ch;color:#354345}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-weight:550;letter-spacing:-.06em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(4.3rem,8.5vw,7.35rem);margin:24px 0 28px}
+h1 i,h2 i{font-family:Georgia,serif;font-weight:normal;color:var(--red)}
+h2{font-size:clamp(2.3rem,4.5vw,3.6rem);margin:12px 0 20px}
+h3{font-size:1.2rem;letter-spacing:-.03em;line-height:1.25}
+p+p{margin-top:12px}
+.cta{display:inline-flex;align-items:center;gap:1.6rem;background:var(--ink);color:white;font-size:15px;font-weight:620;padding:13px 19px;border-radius:4px;text-decoration:none}
+.cta:hover{color:white;background:var(--red)}
+.hero .cta{margin-top:22px}
+.board{background:#131e22;color:#eeeae1;border-radius:8px;padding:12px 14px 15px;box-shadow:0 12px 24px -18px #17242377}
+.board .row{gap:6px;font:12px/1.4 var(--mono);letter-spacing:.04em;padding:2px 0 11px}
+.board .row span:first-child{color:#ff8d69}
+svg{display:block;width:100%;height:auto}
+.takes{display:grid;grid-template-columns:5fr 3.5fr 4fr;gap:4px;margin:12px 0 5px}
+.takes button{background:#3b5255;color:#f5f5ee;border-radius:2px;padding:8px;font-size:13px;line-height:1.3}
+.takes button[aria-pressed=true]{background:#ff8865;color:#142125;font-weight:650}
+.takes button:hover{box-shadow:inset 0 0 0 1px white}
+.board figcaption{font-size:.87rem;color:#e0e3df;padding-top:9px;min-height:3.7em}
+.split{align-items:start;grid-template-columns:1fr 1.45fr}
+.grid{margin-top:30px;grid-template-columns:repeat(3,1fr);gap:32px;align-items:start}
+.grid h3,.stack h3{margin-bottom:8px}
+.grid p,.stack,.tips,td,.recipe{font-size:.955rem}
+.grid article{padding-top:14px;border-top:2px solid var(--ink)}
+.grid .mono{color:var(--red);display:block;margin-bottom:12px}
+.note{background:#e7ebe4;border-left:3px solid #597d71;margin-top:30px;padding:18px 22px}
+details{padding-top:14px}summary{cursor:pointer;font-weight:650}
+pre{font:14px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:var(--ink);padding:16px;border-radius:5px;color:white}
+.split>*{min-width:0}
+.stack{display:grid;gap:24px}
+.bar{display:flex;gap:3px;align-items:stretch;margin-top:30px;font:600 12px/1.5 var(--mono)}
+.bar span{padding:10px 12px;background:var(--mint)}
+.bar span:nth-child(2){background:#254848;color:#fff}
+.bar span:last-child{background:#ef9673}
+.recipe{background:var(--ink);margin-top:32px;color:var(--paper);grid-template-columns:1fr 1fr;align-items:stretch;gap:40px;padding:clamp(20px,3vw,42px);border-radius:8px}
+.recipe .small{color:#c8d2cf}
+label{display:block;margin-bottom:6px;color:#c3d9d1}
+input,select,textarea{width:100%;min-width:0;border-radius:3px;border:1px solid #667676;background:#253133;padding:11px}
+textarea{resize:vertical;display:block;font-size:1rem;line-height:1.55}
+.pair{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-block:18px}
+.copy{display:flex;flex-direction:column;align-items:flex-start}
+.copy textarea{flex:1;color:var(--ink);background:#f8f7f2;border:0;min-height:205px;margin-bottom:14px}
+.copy button{background:#ff8865;color:var(--ink)}
+.copy button:hover{background:white;color:var(--ink)}
+.copy .row{gap:12px}
+.recipe :focus-visible{outline-color:#f9a885}
+.filters{gap:5px;justify-content:flex-start;margin-top:28px}
+.filters button{font-size:.88rem;padding:8px 13px;border-radius:4px;border:1px solid var(--line)}
+.filters [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;text-align:left;border-collapse:collapse;margin-block:18px}
+th{color:var(--muted)}
+th,td{padding:16px 18px 16px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+td:first-child{width:22%;font-weight:680}
+td:last-child{width:30%}
+td small{display:block;font-size:.8rem;font-weight:400;margin-top:4px}
+tr[hidden]{display:none}
+.calc{border-top:2px solid var(--ink);padding:17px 0}
+.calc .pair{margin:25px 0}
+.calc label{color:var(--ink)}
+.calc input{background:white;border-color:#acb2af}
+.sum{font-size:2.85rem;letter-spacing:-.05em;line-height:1.1;font-weight:570;color:var(--red)}
+.count{letter-spacing:0}
+.refs{display:flex;gap:0;margin:28px 0 18px;list-style:none;padding:0}
+.refs li{border-top:5px solid #375957;border-right:2px solid var(--paper);flex:1;padding:6px 2px}
+.refs li:nth-child(even){border-color:#a9c7bb;border-right-color:var(--paper)}
+.refs a{font:600 clamp(12px,1.3vw,15px) var(--mono)}
+footer{padding:28px 0 40px;font-size:.875rem}
+@media(max-width:860px){
+ .hero,.split,.recipe{grid-template-columns:1fr;gap:28px}.grid{grid-template-columns:1fr;gap:18px}
+ h1{font-size:clamp(3.9rem,12vw,6rem)}h1 br{display:none}
+ section,.hero{padding-block:40px}
+ nav{gap:12px}header{gap:12px}
+ .recipe{gap:18px}.grid article{padding-top:10px}
+ .grid .mono{margin-bottom:6px}
+ .bar span{padding:8px}
+}
+@media(max-width:660px){
+ nav{font-size:.82rem;gap:14px}.brand{font-size:1.23rem}header{display:grid;justify-content:stretch}
+ nav{justify-content:flex-start}section{padding-block:32px}
+ .board{padding:10px}.takes button{font-size:.76rem;padding:8px 4px}.board .row{font-size:.7rem}
+ .bar{font-size:11px}.bar span{padding:7px 5px}
+ table,tbody,tr,td{display:block}thead{display:none}td,td:first-child,td:last-child{width:100%;padding:4px 0;border:none}td:first-child{font-size:1.12rem}
+ tr{padding:14px 0;border-top:1px solid var(--line)}td small{display:inline;margin-left:8px}
+ .refs{display:grid;grid-template-columns:repeat(5,1fr)}
+ .pair{gap:8px}.recipe{padding:17px}select,input{padding:10px 8px;font-size:16px}
+}
+@media print{
+ body{font-size:10pt;background:white}main,header,footer{width:100%}section{padding:24px 0}
+ .filters,nav,.cta,.recipe,.takes{display:none}tr[hidden]{display:table-row}
+ .board,article,tr,.calc{break-inside:avoid}.board,.bar{print-color-adjust:exact}
+}
+</style>
+<header id="top">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span> reelshit</a>
+  <nav aria-label="On this page"><a href="#setup">Setup</a><a href="#notes">Prompts</a><a href="#tools">Tools</a><a href="#vfx">VFX costs</a><a href="#reference">Reference</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <div class="overline">Director’s field guide &nbsp;/&nbsp; Dec 2026</div>
+    <h1>Direct<br> the <i>cut.</i></h1>
+    <p>Give Codex one timecoded note. Watch the change in Reelshit. Approve the shot before spending time on the full film.</p>
+    <a class="cta" href="#notes">Write a direction <span aria-hidden="true">↓</span></a>
+  </div>
+  <figure class="board">
+    <div class="row"><span>LAST FERRY &nbsp; / &nbsp; 12 s</span><span>Sample storyboard</span></div>
+    <svg viewBox="0 0 740 376" role="img" aria-label="A sample dusk harbour storyboard. Select a shot below to change the framing.">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#68848e"/><stop offset=".3" stop-color="#cf9c88"/><stop offset=".61" stop-color="#ffbc76"/><stop offset="1" stop-color="#e06953"/></linearGradient>
+        <linearGradient id="water" x2="0" y2="1"><stop stop-color="#779692"/><stop offset="1" stop-color="#203f4b"/></linearGradient>
+        <pattern id="ripples" width="171" height="19" patternUnits="userSpaceOnUse"><path stroke="#f1d6a3" d="M0 1H37M42 1H51M79 7H122M135 7H165M11 13H23M25 13H70M76 13H94M122 17H160"/></pattern>
+        <g id="bay">
+          <path fill="url(#sky)" d="M0 0H740V376H0z"/>
+          <circle cx="516" cy="168" r="57" fill="#fff0b9"/>
+          <path fill="#e0af94" d="M0 85L100 78 297 87H0M430 69L530 58 554 64 703 66 510 71M130 115L311 105 353 109 420 111"/>
+          <path fill="#9b7470" d="M0 106L72 138 162 150 249 176 348 198 415 208 580 206 740 162V250H0Z"/>
+          <path fill="#505c60" d="M0 145L140 165 154 178 255 183 316 201 365 208 446 212 500 224 598 207 650 173 740 151V240H0Z"/>
+          <path fill="url(#water)" d="M0 226H740V376H0z"/>
+          <path fill="url(#ripples)" opacity=".34" d="M0 226H740V376H0z"/>
+          <path fill="#ffc47d" opacity=".9" d="M479 228h77l-41 3 31 2-54 4 73 4-105 2 62 2-21 5 39 3-101 2 60 2 12 5-59 2 130 2-52 5-55 6 81 2-76 6 83 4-50 6-56 1 11-8-42-5 69-5-30-5-44-3 53-2 9-9-45-6 60-3-31-3-21-5 40-3-42-5z"/>
+          <g fill="#233e46"><path d="M582 225l41-15v-5h15v-7h10l3-29h8l3 28h9v10l69-24v45zM650 162l5-5 6 5z"/><path fill="#fff2be" d="M652 164h7v4h-7z"/>
+          <g transform="translate(254 0)"><path d="M89 232h97l20-6v3l-14 12H102zM109 232v-17h13v-10h36v8h24v19zM119 205v-4h44v4zM135 201v-19h2v19z"/><path stroke="#ffd699" stroke-width="5" stroke-dasharray="6 4" d="M116 222h62"/></g>
+          <path fill="none" stroke="#28373d" stroke-width="2" d="M375 126q9-4 15 3 5-8 15-9m-8-13q5-1 8 3 3-5 9-6m-68 12q6-4 9 1 6-6 13-6"/>
+          </g>
+        </g>
+        <g id="keeper">
+          <path fill="#152b35" d="M231 172q-8-12-5-28l-6-5 8-6q7-12 19-10 15 2 15 18l-6 1 3 9-5 1-3 8-9 2 9 13 15 7 7 33-7 65-15 4 7 65h-13l-14-68-6 66-12 3-4-71-10-6 2-55 6-35z"/>
+          <path fill="#d9502f" d="M229 162l20 2 8 10 10 9 8 44-12 4-4 24-59 2 3-28-6 1 5-45 16-9-3-18z"/>
+          <path fill="#94392e" d="M221 187l-2 37 26 29-37-4zm32-6l10 30-5 24zM217 171l30 4-15 8z"/>
+          <path fill="#ffab5e" d="M250 164l8 10 11 8 5 35-10-29z"/>
+        </g>
+        <g id="pier" fill="#12232d"><path d="M0 312l303-7 55 22-40 7v42H0zM37 271h13v50H37zm84-9h9v50h-9zM324 274h11v49h-11z"/><path stroke="#132932" stroke-width="4" fill="none" d="M0 294q26-2 44-14 43 32 81-10 96 36 203 14"/></g>
+      </defs>
+      <g id="wide"><use href="#bay"/><use href="#keeper" transform="translate(48 69) scale(.69)"/><use href="#pier"/></g>
+      <g id="close" display="none"><use href="#bay" transform="translate(-180 -80) scale(1.45)"/><use href="#keeper" transform="translate(-785 -480) scale(4.4)"/></g>
+      <g id="exit" display="none"><use href="#bay" transform="translate(-734 -428) scale(2.85)"/></g>
+      <path stroke="white" stroke-opacity=".8" stroke-width="1.5" fill="none" d="M25 51V25h26m638 0h26v26M25 325v26h26m638 0h26v-26"/>
+    </svg>
+    <div class="takes" role="group" aria-label="Choose a shot to see the director’s note">
+      <button data-shot="wide" aria-pressed="true">00–05 &nbsp; Wide</button>
+      <button data-shot="close" aria-pressed="false">05–08 &nbsp; Wait</button>
+      <button data-shot="exit" aria-pressed="false">08–12 &nbsp; Leave</button>
+    </div>
+    <figcaption aria-live="polite" id="shotNote">“Keep the empty sky. Give us five seconds to notice the boat.”</figcaption>
+  </figure>
+</section>
+<section id="setup">
+  <div class="split">
+    <div>
+      <div class="tag">01 / Mac setup</div>
+      <h2>Start at <i>$0</i> extra.</h2>
+      <p class="intro">Keep existing footage on the Mac. Use your ChatGPT allowance for editorial decisions and let local tools do playback and encoding.</p>
+      <details>
+        <summary>Start on a Mac with Homebrew</summary>
+        <p class="small">From the project folder in Terminal, install missing tools. Skip the Codex login if you prefer manual editing.</p>
+        <pre>brew install ffmpeg python node yt-dlp
+brew install --cask codex
+codex login
+python3 studio/app.py</pre>
+        <p class="small">After the first setup, only the last command is needed. Studio normally opens at <a href="http://127.0.0.1:8787/">127.0.0.1:8787</a>.</p>
+      </details>
+    </div>
+    <div class="stack">
+      <article><h3>Cut in Reelshit Studio</h3><p>Follow the <a href="https://github.com/rupeshcash/reelshit/tree/feature/director-studio/studio">Studio setup</a>. Import a short SDR clip and a local cue. Sign in to the optional <a href="https://developers.openai.com/codex/cli">Codex CLI</a> with ChatGPT. Check <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">plan limits</a> before a long session. No paid video model is needed for a trim.</p></article>
+      <article><h3>Finish demanding footage in Resolve</h3><p>Use <a href="https://www.blackmagicdesign.com/products/davinciresolve">DaVinci Resolve Free</a> for colour, compositing and sound. Test the camera codec first. Blackmagic lists most 8-bit formats up to UHD/60 for Free. Consider Studio ($295) only if the format, noise reduction or Magic Mask justifies it.</p></article>
+      <article><h3>Where Astra fits</h3><p>With <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">OpenAI Astra</a>, use the model for judgment and instructions. If you mean <a href="https://www.topazlabs.com/web/faq">Topaz Astra</a>, its tools moved to Topaz for Web. Spend existing cloud credits on a weak shot after approval. Check hair and lettering against the original.</p></article>
+    </div>
+  </div>
+  <aside class="note small"><strong>What stays local?</strong> Reelshit renders locally. A Codex request shares your direction, media metadata and timeline with the model, plus any enabled sample frames. For confidential material, use the manual controls. Treat uploads to any outside VFX service as a separate decision.</aside>
+</section>
+<section id="notes">
+  <div class="tag">02 / A working session</div>
+  <h2>A five-minute <i>review.</i></h2>
+  <p class="intro">Start timing after import and preview preparation. The target is a decision on one change. A long export, cloud generation or difficult composite can run much longer.</p>
+  <div class="bar" aria-label="Target time budget"><span style="flex:1">0–1 min · Mark</span><span style="flex:2">1–3 min · Revise</span><span style="flex:2">3–5 min · Check</span></div>
+  <div class="grid">
+    <article><h3>Pause at the problem</h3><p>Use the time in the current cut. Describe one change, what to preserve and where to stop. Include a frame only if the direction depends on what is visible.</p></article>
+    <article><h3>Compare the edit</h3><p>Use <b>Ask Codex</b>, then <b>Show before</b> to compare. Choose <b>Keep edit</b> or <b>Discard</b>. For tiny adjustments, use the shot controls straight away.</p></article>
+    <article><h3>Render a short proof</h3><p>Mark <b>In</b> and <b>Out</b> a second either side of the cut. Choose <b>Render range</b>. Inspect motion, audio and sync. Export from originals once the sequence is approved.</p></article>
+  </div>
+  <div class="recipe">
+    <div>
+      <label for="job">Build a director’s note</label>
+      <select id="job">
+        <option value="crop">Reframe a subject</option><option value="trim">Tighten the pacing</option><option value="grade">Try a cinematic look</option><option value="audio">Place a local music cue</option><option value="insert">Cut in a replacement shot</option><option value="vfx">Plan a face or action change</option>
+      </select>
+      <div class="pair">
+        <div><label for="start">In / seconds</label><input id="start" type="number" min="0" step=".01" value="5"></div>
+        <div><label for="end">Out / seconds</label><input id="end" type="number" min="0" step=".01" value="8"></div>
+      </div>
+      <label for="direction">Your direction</label>
+      <textarea id="direction" rows="3" maxlength="2000">Punch in 12%. Keep the person on the left third and leave room on the right for the boat.</textarea>
+    </div>
+    <div class="copy">
+      <label for="result" id="destination">Paste into Studio with Codex</label>
+      <textarea id="result" readonly aria-labelledby="destination"></textarea>
+      <div class="row"><button id="copy" class="cta">Copy note</button><span id="status" class="small" role="status"></span></div>
+    </div>
+  </div>
+  <p class="small" style="margin-top:12px">This guide only prepares text. Replace example filenames with imported assets. A sampled frame can guide a static crop. Check the entire movement yourself.</p>
+</section>
+<section id="tools">
+  <div class="tag">03 / Choose the editor</div>
+  <h2>Which tool earns a place?</h2>
+  <p class="intro">For a ready-made Mac timeline, try PilotCut with Codex first. Use Reelshit when you want a small, inspectable cut with a local YouTube clipper. Try the same 12-second scene in both before committing a full project.</p>
+  <div class="filters" role="group" aria-label="Filter tools by use">
+    <button aria-pressed="true" data-filter="all">All tools</button>
+    <button aria-pressed="false" data-filter="edit">Prompt edits</button>
+    <button aria-pressed="false" data-filter="finish">Finish a film</button>
+    <button aria-pressed="false" data-filter="replace">Replace pixels</button>
+  </div>
+  <table>
+    <thead><tr><th>Tool</th><th>When to choose it</th><th>Cost and trade-off</th></tr></thead>
+    <tbody>
+    <tr data-use="edit"><td><a href="https://github.com/rupeshcash/reelshit/tree/feature/director-studio">Reelshit Studio</a><small>Local + optional Codex</small></td><td>Cut, reorder, reframe, audition a look and mix timed local cues. Review the proposed cut and render just a range.</td><td>No new software fee. Simple sequential shots. No synthesis, automatic subject tracking or multi-layer effects.</td></tr>
+    <tr data-use="edit"><td><a href="https://www.pilotcut.com/">PilotCut</a><small>Mac timeline</small></td><td>Connect Codex to a native timeline for B-roll, pauses and layout. Choose Ask mode for approval before edits.</td><td><a href="https://www.pilotcut.com/pricing">Free app</a>. Own agent limits apply. Disable the default ending screen when exporting.</td></tr>
+    <tr data-use="edit"><td><a href="https://github.com/hormuz-labs/agentshot">AgentShot</a><small>Visual feedback</small></td><td>Try when “here” means a region of the frame. Box it, give a note and compare versions. Enable editing from Codex under Settings → Keys.</td><td>Free, open source. The Mac connector needs setup. Direct model keys may incur charges.</td></tr>
+    <tr data-use="edit finish"><td><a href="https://github.com/heygen-com/hyperframes">HyperFrames</a><small>Motion graphics</small></td><td>Choose for repeatable titles, designed captions and graphics over footage. Its desktop app works with Codex. Review the layout before rendering.</td><td>Open-source framework and free desktop tier. Hosted generation has its own allowances.</td></tr>
+    <tr data-use="edit"><td><a href="https://help.descript.com/getting-started/underlord-overview">Descript Underlord</a><small>Dialogue</small></td><td>Try for interviews, explanations and podcasts where the transcript determines the cut. Check removed pauses for changes in meaning.</td><td><a href="https://www.descript.com/pricing">Free tier</a>. Model and tool calls can both use credits.</td></tr>
+    <tr data-use="edit finish"><td><a href="https://helpx.adobe.com/premiere/desktop/premiere-ai-assistant/overview.html">Premiere AI Assistant</a><small>Professional timeline · beta</small></td><td>Worth testing if you already work in Premiere. Pass it a timeline selection and a reference. It can assemble and refine picture and audio.</td><td><a href="https://www.adobe.com/products/premiere/plans.html?country=US">$22.99/mo</a> on annual billing terms. <a href="https://helpx.adobe.com/premiere/desktop/premiere-ai-assistant/assistant-faq.html">Uses Firefly credits</a> and Adobe’s model choices.</td></tr>
+    <tr data-use="finish"><td><a href="https://www.blackmagicdesign.com/products/davinciresolve">Resolve + Fusion</a><small>Colour and VFX</small></td><td>My first choice for final grading, <a href="https://www.blackmagicdesign.com/products/davinciresolve/fusion">tracked composites</a> and mixing in Fairlight. Keep camera originals for this stage.</td><td>Start free. Plan a manual handoff from Studio using approved timings and a reference export.</td></tr>
+    <tr data-use="finish"><td><a href="https://apps.apple.com/us/app/final-cut-pro/id424389933">Final Cut Pro</a><small>Mac production</small></td><td>Good if most work stays on Apple hardware, especially with ProRes, Magnetic Mask for isolating subjects and Smart Conform for vertical deliveries.</td><td><a href="https://www.apple.com/newsroom/2026/10/apple-creator-studio-adds-powerful-new-ai-features-and-even-more-creative-tools/">$299.99 once</a> or <a href="https://www.apple.com/apple-creator-studio/">Creator Studio</a> at $12.99/mo. Check Mac compatibility.</td></tr>
+    <tr data-use="replace"><td><a href="https://docs.facefusion.io/installation/platform/macos">FaceFusion</a><small>Local face tests</small></td><td>Use an authorised portrait and a short shot to test a local face replacement before uploading sensitive footage anywhere.</td><td>Setup and processing time vary by Mac. Check the <a href="https://docs.facefusion.io/introduction/licenses">individual asset licences</a>, including non-commercial restrictions.</td></tr>
+    <tr data-use="replace"><td><a href="https://higgsfield.ai/blog/how-to-put-yourself-in-ai-video">Higgsfield</a><small>Face or full character</small></td><td>Video Face Swap keeps the performance. <a href="https://higgsfield.ai/apps/recast">Recast</a> changes the body and wardrobe too. <a href="https://higgsfield.ai/blog/how-to-edit-videos-with-ai">Genjutsu</a> supports reference-based swaps and motion transfer.</td><td>Paid access for video face swaps and Recast. Check the quote per generation. Genjutsu examples below.</td></tr>
+    <tr data-use="replace"><td><a href="https://help.runwayml.com/hc/en-us/articles/51683104370451-Creating-with-Edit-Studio">Runway Edit Studio</a><small>Aleph 2.0</small></td><td>For replacing a prop, character or background. Approve the edited keyframe before rendering the selected range. Use <a href="https://help.runwayml.com/hc/en-us/articles/42311337895827-Performance-Capture-with-Act-Two">Act-Two</a> for a performance reference.</td><td>Aleph input is 2–30 seconds, up to 1080p/30. Check the result against the original at full size.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">These recommendations use vendor documentation and project descriptions checked 26 December 2026. Prices are US examples before tax. Features, access and regional quotes can change. The comparison is a shortlist for testing on your Mac, with no independent speed or quality scores.</p>
+</section>
+<section id="vfx">
+  <div class="tag">04 / Effects and cost</div>
+  <h2>Spend on the <i>shot.</i></h2>
+  <div class="split">
+    <div class="stack">
+      <article><h3>Same motion, different identity</h3><p>Start with an adult performer’s permission and matching angles. Test three seconds with a head turn. Check teeth, eyes, hair and anything crossing the face. Keep the original plate for everything outside the replacement. Disclose realistic alterations under <a href="https://support.google.com/youtube/answer/14328491?hl=en">YouTube’s guidance</a>.</p></article>
+      <article><h3>A different action</h3><p>First try a cutaway or a pickup from the same camera angle. For a new gesture, record the gesture and use <a href="https://help.runwayml.com/hc/en-us/articles/42311337895827-Performance-Capture-with-Act-Two">Act-Two with a character image</a>. Video input retains the original camera movement and limits gesture control. Check contact shadows and hand placement.</p></article>
+      <article><h3>A missing shot</h3><p>For a future original insert, the <a href="https://runway.com/mcp">Runway ChatGPT plugin</a> accepts shot descriptions with a separate account and credits. Specify the lens, camera movement, lighting, start and end poses. Import the approved silent clip and keep the sound edit local. Reelshit has no built-in generator.</p></article>
+    </div>
+    <div class="calc">
+      <h3>Runway credit check</h3>
+      <div class="pair">
+        <div><label for="seconds">Seconds per take</label><input id="seconds" type="number" min="2" max="30" step="1" value="5"></div>
+        <div><label for="takes">Takes to try</label><input id="takes" type="number" min="1" max="100" step="1" value="3"></div>
+      </div>
+      <div aria-live="polite">
+        <div class="sum" id="cost">420 credits</div>
+        <p id="budget" class="count">67% of a Standard month</p>
+        <p id="alternative">Act-Two for the same duration would cost 75 credits.</p>
+      </div>
+      <p class="small" style="margin-top:20px"><a href="https://help.runwayml.com/hc/en-us/articles/51683104370451-Creating-with-Edit-Studio">Aleph 2.0</a> costs 28 credits/s, minimum 2 s. <a href="https://help.runwayml.com/hc/en-us/articles/42311337895827-Performance-Capture-with-Act-Two">Act-Two</a> costs 5/s, minimum 3 s. Excludes keyframe iterations, premium formats and other add-ons. <a href="https://runway.com/pricing">Standard</a> lists 625 monthly credits at $15 monthly or $12/mo billed annually.</p>
+      <aside class="note small"><strong>Higgsfield example.</strong> For 15 seconds at 720p, <a href="https://higgsfield.ai/blog/how-to-edit-videos-with-ai">its guide</a> quotes 105 credits for Genjutsu and 32 for Lite. Each vendor values credits differently. Compare the actual spend per usable second, including rejected takes.</aside>
+    </div>
+  </div>
+</section>
+<section id="reference">
+  <div class="tag">05 / Reference study</div>
+  <h2>Continuity across nine episodes.</h2>
+  <p class="intro"><a href="https://www.youtube.com/watch?v=ekLewr_xIro">Harry Potter, but Draco Malfoy Is a Girl… | Episodes 1–9</a> by emma_studio99 runs 19:47. I checked the title, description and chapter metadata only. The creator’s production method is unverified.</p>
+  <ul class="refs" aria-label="Jump to chapter markers on YouTube">
+    <li><a href="https://www.youtube.com/watch?v=ekLewr_xIro&amp;t=0s">00:00</a></li>
+    <li><a href="https://www.youtube.com/watch?v=ekLewr_xIro&amp;t=180s">03:00</a></li>
+    <li><a href="https://www.youtube.com/watch?v=ekLewr_xIro&amp;t=308s">05:08</a></li>
+    <li><a href="https://www.youtube.com/watch?v=ekLewr_xIro&amp;t=435s">07:15</a></li>
+    <li><a href="https://www.youtube.com/watch?v=ekLewr_xIro&amp;t=560s">09:20</a></li>
+    <li><a href="https://www.youtube.com/watch?v=ekLewr_xIro&amp;t=701s">11:41</a></li>
+    <li><a href="https://www.youtube.com/watch?v=ekLewr_xIro&amp;t=842s">14:02</a></li>
+    <li><a href="https://www.youtube.com/watch?v=ekLewr_xIro&amp;t=1037s">17:17</a></li>
+    <li><a href="https://www.youtube.com/watch?v=ekLewr_xIro&amp;t=1167s">19:27</a></li>
+  </ul>
+  <p class="small">Open the markers on YouTube to compare the introduction, later scenes and closing credits. Check which details stay constant between locations and how early the next scene’s audio enters.</p>
+  <div class="grid">
+    <article><span class="mono">01 &nbsp; / &nbsp; Cast</span><h3>Build a continuity sheet</h3><p>For your own story, save approved front, profile and full-body frames. Note wardrobe, props, screen direction and the side of the face receiving light. Keep one image per approved setup.</p></article>
+    <article><span class="mono">02 &nbsp; / &nbsp; Test</span><h3>Shoot the harbour sequence</h3><p>Use the storyboard above. Five seconds of geography, three of reaction and four of departure. Try one replacement in the middle. Preserve the shot length, eyeline and room tone across the edit.</p></article>
+    <article><span class="mono">03 &nbsp; / &nbsp; Decide</span><h3>Reject visible drift</h3><p>Watch once at normal speed, then step through the first, middle and last frames plus every occlusion. If identity, textures or geometry shift, simplify the angle or use the original take.</p></article>
+  </div>
+</section>
+<section>
+  <div class="tag">06 / Final checks</div>
+  <h2>Make the footage feel intentional.</h2>
+  <div class="grid">
+    <article><h3>Start with clean material</h3><p>Use your camera master where possible. For your own YouTube upload, choose <b>YouTube clip</b> and mark a range. Use <b>Frame</b> to save a still. Try <a href="https://support.google.com/youtube/answer/56100/">YouTube Studio or Takeout</a> if access fails. Keep private footage out of Git.</p></article>
+    <article><h3>Set colour before styling</h3><p>For log or HDR, set the correct input in Resolve, then make a Rec.709 SDR working copy for Reelshit. Match exposure and white balance across cuts using <a href="https://www.blackmagicdesign.com/products/davinciresolve/color">scopes</a>. Check the face and bright windows before adding contrast. Keep the camera master for final colour.</p></article>
+    <article><h3>Give music a job</h3><p>Use a supplied track or authorised local library file. Extracting a video’s audio includes all its mixed sound. Mark the visual hit and subtract the track’s lead-in to find the cue start. For a hit at 8.0 s and lead-in of 1.5 s, start at 6.5 s. Check speech on phone speakers.</p></article>
+  </div>
+</section>
+</main>
+<footer><span>Reelshit &nbsp; / &nbsp; Director’s field guide &nbsp; · &nbsp; 26 Dec 2026</span><a href="#top">Back to top ↑</a></footer>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+function choose(selector, onChange) {
+  const buttons = [...document.querySelectorAll(selector)];
+  for (const button of buttons) button.addEventListener('click', () => {
+    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    onChange(button.dataset);
+  });
+}
+const notes = {
+  wide: '“Keep the empty sky. Give us five seconds to notice the boat.”',
+  close: '“Move in for three seconds. Hold the look toward the water.”',
+  exit: '“Cut to the boat at eight seconds. Bring my cue in on the cut.”'
+};
+choose('[data-shot]', ({shot}) => {
+  for (const id in notes) byId(id).setAttribute('display',id === shot ? 'inline' : 'none');
+  byId('shotNote').textContent = notes[shot];
+});
+choose('[data-filter]', ({filter}) => {
+  for (const tr of document.querySelectorAll('tr[data-use]'))
+    tr.hidden = filter !== 'all' && !tr.dataset.use.split(' ').includes(filter);
+});
+const presets = {
+  crop:[byId('direction').value,'Use a static crop. Keep timing, colour and sound unchanged. If framing is unclear, request a reference frame.'],
+  trim:['Remove the first 0.4 seconds of the marked interval.','Close the gap and preserve sync. Shift later cues with their shots. Keep all other footage.'],
+  grade:['Apply the cinema look to this interval only.','Preserve framing, duration and sound. Leave the rest of the colour untouched.'],
+  audio:['Add my imported harbour.wav from the beginning of the file at 18% volume. Fade for 0.25 seconds at both ends.','Match the cue to this interval. Preserve the picture and original audio. If the clip is too short, tell me.'],
+  insert:['Cut to my imported ferry.mp4 from its first frame.','Use only the marked duration. Keep the surrounding cut and music timing. If the insert is too short, leave the cut unchanged.'],
+  vfx:['Plan an alternate gesture for my consenting actor. Preserve the set and original audio.','Give me a pickup plan and a fallback composite, the references needed, and checks for the first and last frames. Do not upload, generate or spend credits.']
+};
+function build() {
+  const kind = byId('job').value, start = byId('start').valueAsNumber, end = byId('end').valueAsNumber;
+  const text = byId('direction').value.trim();
+  const ok = start >= 0 && end > start && !!text;
+  byId('destination').textContent = kind === 'vfx' ? 'Paste into Codex chat • planning only' : 'Paste into Studio with Codex';
+  byId('result').value = ok ? 'Current timeline, ' + start + ' to ' + end + ' seconds. ' + text + ' ' + presets[kind][1] : '';
+  byId('copy').disabled = !ok;
+  byId('status').textContent = ok ? '' : 'Enter a direction and a valid interval.';
+}
+byId('job').addEventListener('change', event => {
+  byId('direction').value = presets[event.target.value][0];
+  build();
+});
+for (const id of ['start','end','direction']) byId(id).addEventListener('input',build);
+byId('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(byId('result').value);
+    byId('status').textContent = 'Copied';
+  } catch {
+    byId('result').focus();
+    byId('result').select();
+    byId('status').textContent = 'Selected. Press ⌘C or Ctrl+C.';
+  }
+});
+function calculate() {
+  const s = byId('seconds').valueAsNumber, n = byId('takes').valueAsNumber;
+  const ok = Number.isInteger(s) && Number.isInteger(n) && s >= 2 && s <= 30 && n >= 1 && n <= 100;
+  const cost = s*n*28;
+  byId('cost').textContent = ok ? cost.toLocaleString('en-US') + ' credits' : '—';
+  byId('budget').textContent = ok ? Math.round(100*cost/625) + '% of a Standard month' : 'Use whole seconds (2–30) and takes (1–100).';
+  byId('alternative').textContent = ok ? 'Act-Two would cost ' + (Math.max(3,s)*5*n).toLocaleString('en-US') + ' credits for this test.' : '';
+}
+for (const id of ['seconds','takes']) byId(id).addEventListener('input',calculate);
+build();
+calculate();
+</script>
+</body>
+</html>
