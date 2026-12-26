@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "description": "Paste a YouTube link, pick start and end, download the clip.",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=20" }
+  "scripts": {
+    "start": "node server.js",
+    "studio": "python3 studio/app.py",
+    "test": "node --test test/clipper.test.js"
+  },
+  "engines": { "node": ">=22" }
 }

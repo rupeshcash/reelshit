@@ -1,0 +1,9 @@
+work/
+.DS_Store
+__pycache__/
+*.py[cod]
+node_modules/
+.env*
+*.cookies
+cookies*.txt
+studio/projects/
